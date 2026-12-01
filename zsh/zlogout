@@ -1,0 +1,11 @@
+# Prevent /etc/zlogout from clearing terminal scrollback on logout.
+#
+# On a dev desktop, /etc/zlogout runs `clear`, which emits
+# \e[H\e[2J\e[3J; the \e[3J wipes the connecting terminal's scrollback
+# buffer. zsh sources $ZDOTDIR/.zlogout before /etc/zlogout, so defining
+# `clear` as a no-op here means /etc/zlogout's later `clear` call hits
+# this function instead of /usr/bin/clear.
+#
+# Must live at $ZDOTDIR/.zlogout (this dir), not ~/.zlogout: this setup
+# points ZDOTDIR at ~/.config/zsh, so zsh never reads ~/.zlogout.
+clear() { }
