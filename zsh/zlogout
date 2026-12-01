@@ -1,0 +1,5 @@
+# Logout hook: source the machine-local zlogout if present, mirroring the
+# ZSH_LOCAL_HOME pattern in zshenv/zshrc. Machine-specific logout behavior
+# (e.g. neutralizing /etc/zlogout's scrollback-clearing `clear` on dev
+# desktops) lives in the private config, not here. No-op where absent.
+[ -f "${ZSH_LOCAL_HOME}/zlogout" ] && . "${ZSH_LOCAL_HOME}/zlogout"
